@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.deadlinengay3.TodoControllerIntegrationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-04-27T16:26:14.185Z" hostname="LAPTOP-64TSQMG3" time="1.441">
+  <properties/>
+  <testcase name="deleteMissingTodoShouldSetFlashMessage()" classname="com.example.deadlinengay3.TodoControllerIntegrationTest" time="0.596"/>
+  <testcase name="saveOwnerShouldRedirectToTodos()" classname="com.example.deadlinengay3.TodoControllerIntegrationTest" time="0.015"/>
+  <testcase name="saveTodoShouldReturnValidationErrorsForPastDate()" classname="com.example.deadlinengay3.TodoControllerIntegrationTest" time="0.407"/>
+  <testcase name="todosShouldRedirectToWelcomeWhenSessionMissing()" classname="com.example.deadlinengay3.TodoControllerIntegrationTest" time="0.005"/>
+  <system-out><![CDATA[2026-04-27T23:26:14.187+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.deadlinengay3.TodoControllerIntegrationTest]: TodoControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-04-27T23:26:14.193+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.deadlinengay3.Deadlinengay3Application for test class com.example.deadlinengay3.TodoControllerIntegrationTest
+2026-04-27T23:26:14.194+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.deadlinengay3.TodoControllerIntegrationTest]: TodoControllerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-04-27T23:26:14.196+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.deadlinengay3.Deadlinengay3Application for test class com.example.deadlinengay3.TodoControllerIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-04-27T23:26:14.218+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] c.e.d.TodoControllerIntegrationTest      : Starting TodoControllerIntegrationTest using Java 17.0.18 with PID 30524 (started by Quyet in E:\JavaWeb\deadlinengay3)
+2026-04-27T23:26:14.218+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] c.e.d.TodoControllerIntegrationTest      : No active profile set, falling back to 1 default profile: "default"
+2026-04-27T23:26:14.325+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-27T23:26:14.332+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 1 JPA repository interface.
+2026-04-27T23:26:14.406+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-27T23:26:14.422+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-27T23:26:14.423+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-04-27T23:26:14.424+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:todosdb user=SA
+2026-04-27T23:26:14.425+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-04-27T23:26:14.425+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:todosdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: TODOSDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-27T23:26:14.448+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-27T23:26:14.452+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-27T23:26:14.582+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-04-27T23:26:14.583+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-04-27T23:26:14.585+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-04-27T23:26:14.597+07:00  INFO 30524 --- [deadlinengay3] [    Test worker] c.e.d.TodoControllerIntegrationTest      : Started TodoControllerIntegrationTest in 0.397 seconds (process running for 5.39)
+Hibernate: select count(*) from todo t1_0 where t1_0.id=?
+Hibernate: select t1_0.id,t1_0.content,t1_0.due_date,t1_0.priority,t1_0.status from todo t1_0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

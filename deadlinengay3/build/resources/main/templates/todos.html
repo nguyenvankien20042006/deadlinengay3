@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{todo.page.title}">Todo App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 32px; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .lang-links a { margin-left: 12px; }
+        .layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+        .panel { border: 1px solid #ccc; padding: 20px; border-radius: 6px; }
+        .field { margin-bottom: 14px; }
+        .error { color: #c62828; font-size: 14px; }
+        .message { background: #e8f5e9; border: 1px solid #81c784; padding: 10px; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; vertical-align: top; }
+        .actions form { display: inline; }
+        button, a.button { padding: 6px 10px; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="topbar">
+    <div>
+        <h1 th:text="#{todo.page.heading}">Todo List</h1>
+        <p th:text="#{todo.owner(${ownerName})}">Danh sách của:</p>
+    </div>
+    <div class="lang-links">
+        <a th:href="@{/todos(lang='vi')}" th:text="#{language.vi}">Tiếng Việt</a>
+        <a th:href="@{/todos(lang='en')}" th:text="#{language.en}">English</a>
+    </div>
+</div>
+
+<div th:if="${message}" class="message" th:text="${#messages.msg(message)}">Saved</div>
+
+<div class="layout">
+    <div class="panel">
+        <h2 th:text="${isEdit} ? #{todo.form.editTitle} : #{todo.form.createTitle}">Form</h2>
+        <form th:action="@{/todos}" th:object="${todo}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="field">
+                <label for="content" th:text="#{todo.table.content}">Content</label><br>
+                <input id="content" type="text" th:field="*{content}">
+                <div class="error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></div>
+            </div>
+
+            <div class="field">
+                <label for="dueDate" th:text="#{todo.table.dueDate}">Due date</label><br>
+                <input id="dueDate" type="date" th:field="*{dueDate}">
+                <div class="error" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></div>
+            </div>
+
+            <div class="field">
+                <label for="status" th:text="#{todo.table.status}">Status</label><br>
+                <select id="status" th:field="*{status}">
+                    <option th:each="status : ${statuses}" th:value="${status}" th:text="${#messages.msg('todo.status.' + status.name())}"></option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="priority" th:text="#{todo.table.priority}">Priority</label><br>
+                <select id="priority" th:field="*{priority}">
+                    <option th:each="priority : ${priorities}" th:value="${priority}" th:text="${#messages.msg('todo.priority.' + priority.name())}"></option>
+                </select>
+            </div>
+
+            <button type="submit" th:text="${isEdit} ? #{todo.button.update} : #{todo.button.create}">Save</button>
+            <a th:if="${isEdit}" th:href="@{/todos}" class="button" th:text="#{todo.button.cancel}">Cancel</a>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2 th:text="#{todo.table.title}">Todo list</h2>
+        <table>
+            <thead>
+            <tr>
+                <th th:text="#{todo.table.id}">ID</th>
+                <th th:text="#{todo.table.content}">Content</th>
+                <th th:text="#{todo.table.dueDate}">Due date</th>
+                <th th:text="#{todo.table.status}">Status</th>
+                <th th:text="#{todo.table.priority}">Priority</th>
+                <th th:text="#{todo.table.actions}">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(todos)}">
+                <td colspan="6" th:text="#{todo.table.empty}">No data</td>
+            </tr>
+            <tr th:each="item : ${todos}">
+                <td th:text="${item.id}">1</td>
+                <td th:text="${item.content}">Task</td>
+                <td th:text="${item.dueDate}">2026-01-01</td>
+                <td th:text="${#messages.msg('todo.status.' + item.status.name())}">Pending</td>
+                <td th:text="${#messages.msg('todo.priority.' + item.priority.name())}">High</td>
+                <td class="actions">
+                    <a th:href="@{/todos/edit/{id}(id=${item.id})}" th:text="#{todo.button.edit}">Edit</a>
+                    <form th:action="@{/todos/delete/{id}(id=${item.id})}" method="post"
+                          onsubmit="return confirm(this.getAttribute('data-confirm'));"
+                          th:attr="data-confirm=#{todo.delete.confirm}">
+                        <button type="submit" th:text="#{todo.button.delete}">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

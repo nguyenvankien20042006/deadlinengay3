@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{welcome.title}">Welcome</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 480px; margin: 0 auto; }
+        .field { margin-bottom: 16px; }
+        .error { color: #c62828; font-size: 14px; }
+        .lang-links a { margin-right: 12px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="lang-links">
+        <a th:href="@{/welcome(lang='vi')}" th:text="#{language.vi}">Tiếng Việt</a>
+        <a th:href="@{/welcome(lang='en')}" th:text="#{language.en}">English</a>
+    </div>
+    <h1 th:text="#{welcome.heading}">Welcome</h1>
+    <form th:action="@{/owner}" th:object="${ownerForm}" method="post">
+        <div class="field">
+            <label for="ownerName" th:text="#{welcome.ownerName}">Owner name</label><br>
+            <input id="ownerName" type="text" th:field="*{ownerName}">
+            <div class="error" th:if="${#fields.hasErrors('ownerName')}" th:errors="*{ownerName}"></div>
+        </div>
+        <button type="submit" th:text="#{welcome.start}">Start</button>
+    </form>
+</div>
+</body>
+</html>
